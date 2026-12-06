@@ -1,0 +1,1 @@
+{"version": "v0", "warrant_id": "w_orp000000001", "agent": "agent-v1", "action": "task.step.run", "target": "t1", "content_hash": "sha256:ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb", "from": "w_does_not_exist", "issued_at": "2026-12-06T12:00:00Z"}

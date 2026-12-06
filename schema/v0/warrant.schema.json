@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/zenbanez/warrants/main/schema/v0/warrant.schema.json",
+  "title": "Warrant v0",
+  "description": "Atomic action breadcrumb conforming to the Warrants Protocol Specification v0.3.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "version",
+    "warrant_id",
+    "agent",
+    "action",
+    "content_hash",
+    "issued_at"
+  ],
+  "anyOf": [
+    {
+      "required": ["target"],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    {
+      "required": ["target_commitment"],
+      "properties": {
+        "target_commitment": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "version": {
+      "const": "v0"
+    },
+    "warrant_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Unique non-blank identifier for this warrant."
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Non-blank identifier of the acting agent (<source>-<purpose>-<version>)."
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+    },
+    "target": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Nullable for selective disclosure (SPEC §7); when present and non-null, must contain non-whitespace characters."
+    },
+    "target_commitment": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Nullable sha256:<64 lowercase hex> commitment to a withheld target."
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "from": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Optional parent warrant_id; omit or set null for unparented/root records. Non-null strings must be non-blank."
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(000[1-9]|00[1-9]\\d|0[1-9]\\d{2}|[1-9]\\d{3})-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|02-(0[1-9]|[12]\\d))T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?Z$",
+      "description": "UTC RFC 3339 timestamp with 'Z' suffix; must represent a valid calendar date and clock time (00:00:00-23:59:59)."
+    },
+    "risk_class": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Optional advisory risk rating 1-5. Omit when unused (null is not allowed). Follows JSON Schema Draft 2020-12 integer semantics (finite numbers with zero fractional part in 1..5; booleans and fractional floats rejected)."
+    },
+    "approval_mode": {
+      "type": "string",
+      "enum": ["auto", "human", "pre_authorized", "unknown"],
+      "description": "Optional approval mode. Omit when unused (null is not allowed)."
+    },
+    "context": {
+      "type": "object",
+      "description": "Optional structured metadata object. Omit when unused (null is not allowed)."
+    },
+    "signature": {
+      "type": "object",
+      "description": "Optional attribution signature envelope. Omit when unused (null is not allowed).",
+      "required": ["type", "issuer", "value"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  }
+}

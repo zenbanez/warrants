@@ -1,0 +1,1 @@
+{"version": "v0", "warrant_id": "w_int000000001", "agent": "agent-v1", "action": "crm.contact.update", "target": "contact_01J9XYZ", "content_hash": "sha256:64362dfb46d468391a2db7fa69452da26c3d39d2c80aeb94b801cb04968673b5", "from": null, "issued_at": "2024-02-29T23:59:59.123456Z", "risk_class": 3.0}

@@ -1,0 +1,12 @@
+Warrants Protocol Specification v0
+Copyright 2026 Zen Banez
+
+This product includes the Warrants v0 Protocol Specification, JSON Schema,
+conformance test fixtures, and reference validation tooling, licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Protocol Naming Note (§16):
+"Warrants" as a bare protocol name is intended for shared community adoption.
+Implementations and commercial distributions should use vendor or project
+prefixes when disambiguating (for example, "ZenOS Warrants" or "Acme Warrants"),
+while referring to this open specification simply as "Warrants".
